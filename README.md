@@ -104,3 +104,8 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 
 - 本仓库只发布**安装包**与说明，不包含源代码。
 - 问题反馈：请在 GitHub Issues 留言。
+
+## 赞助支持
+
+<img width="571" height="397" alt="sponsor_new" src="https://github.com/user-attachments/assets/80c023ea-3d52-40b7-95ce-cf45dfa11ace" />
+
