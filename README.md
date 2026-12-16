@@ -1,6 +1,6 @@
 # vFilm 1.2
 
-iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（armv7 + arm64 胖二进制）、iOS 6.1 / iOS 12.5+；手动曝光、15 种胶片、旁轴取景模式、直方图、黑白滤镜、胶片日期戳。
+iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（armv7 + arm64 胖二进制）、iOS 6.1–10.3.x / iOS 12.5.x；手动曝光、15 种胶片、旁轴取景模式、直方图、黑白滤镜、胶片日期戳。
 
 ![vFilm 界面截图](screenshot.png)
 
@@ -25,11 +25,11 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 | 架构 | 系统 | 机型 |
 |---|---|---|
 | armv7（iOS 6.1+） | iOS 6.1 – 10.3.x | iPhone 4 / 4S / 5 / 5c（已测 iPhone 4 iOS 6.1.3；iPhone 5 / 5c / 4S 已适配未真机验证） |
-| arm64（iOS 12.5+） | iOS 12.5 及以上 | iPhone 5s / 6 / 6+（已测 iPhone 6 iOS 12.5.8）；6s 及以后若停在 iOS 12.5+ 也可运行 |
+| arm64（iOS 12.5） | iOS 12.5 – 12.5.8 | iPhone 5s / 6 / 6+（已测 iPhone 6 iOS 12.5.8） |
 
 | 项目 | 说明 |
 |---|---|
-| 环境 | iOS 6.1–10.3：已越狱（deb / zip 直接装）；iOS 12.5+：需自签侧载（Sideloadly / AltStore） |
+| 环境 | iOS 6.1–10.3：已越狱（deb / zip 直接装）；iOS 12.5：需自签侧载（Sideloadly / AltStore） |
 | 相机 | 后置单摄（不参与多摄/虚拟焦段）；前摄不参与拍摄 |
 
 ## 功能
@@ -114,7 +114,7 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 
 ### 方法四：iOS 12.5+ 未越狱设备（自签侧载）
 1. 把 `vFilm-v1.2.zip` 改名为 `vFilm-v1.2.ipa`
-2. 用 **Sideloadly** / **AltStore** 以你的 Apple ID 自签安装到 iPhone 5s / 6 / 6+ 等设备
+2. 用 **Sideloadly** / **AltStore** 以你的 Apple ID 自签安装到 iPhone 5s / 6 / 6+ 等设备（iOS 12.5.x）
 
 安装后桌面出现暖棕色相机图标「vFilm」。
 
