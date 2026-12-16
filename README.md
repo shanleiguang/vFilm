@@ -35,10 +35,12 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 ## 功能
 
 ### 手动曝光
-- **ISO / 快门档位由设备自动探测**（`Device & Lens` 分区可看探测结果与范围，档位列表按范围过滤）
-  - iPhone 4：ISO 80 / 125 / 250 / 500 / 1000；快门 1/1000 – 1/8（切换后约 2 秒生效，需重启采集会话）
-  - iPhone 6（iOS 12.5）：ISO 32–1600（18 档）/ 快门 1/8000–1/2（13 档）；公开 API 立即生效
-- 光圈固定（iPhone 4 f/2.8 / iPhone 6 f/2.2，仅显示）
+- **armv7 片（iPhone 4 / 4S / 5 / 5c，iOS 6.1–10.3.x）**：固定档位 —— **ISO**：80 / 125 / 250 / 500 / 1000；**快门**：1/1000 / 1/500 / 1/250 / 1/125 / 1/60 / 1/30 / 1/15 / 1/8（8 档）
+  - iPhone 4（iOS 6.1.3 / 6.1.x）：切换后约 2 秒生效（需重启采集会话）
+  - iPhone 5 / 5c（多停在 iOS 10.3.x）与 4S（iOS 9.x）：iOS 8+ 走公开 `setExposureModeCustom` API，**立即生效**（无需等 2 秒）
+- **arm64 片（iPhone 5s / 6 / 6+，iOS 12.5.x）**：ISO / 快门候选由 `activeFormat` 自动探测并过滤（`Device & Lens` 分区可看范围与档数）
+  - iPhone 5s / 6 / 6+（已测 iPhone 6）：ISO 32–1600（18 档）/ 快门 1/8000–1/2（13 档）；公开 API 立即生效
+- 光圈固定（仅显示）：iPhone 4 f/2.8 · iPhone 4S / 5 / 5c f/2.4 · iPhone 5s / 6 / 6+ f/2.2
 
 ### 15 种胶片模拟
 
@@ -120,8 +122,8 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 
 ## 已知限制
 
-- RAW 不支持：本版本面向 iPhone 4 – 6 Plus（单摄 5MP/8MP 机型），硬件均不提供 RAW 输出
-- 固定光圈不可调（iPhone 4 f/2.8 / iPhone 6 f/2.2）
+- RAW 不支持：本版目标机型 iPhone 4 / 4S / 5 / 5c / 5s / **6 / 6 Plus** 硬件均不支持 RAW（**iPhone 6 Plus 与 iPhone 6 相同，不支持 RAW**；RAW 从 iPhone 6s 起才提供，不在本包目标范围内）
+- 固定光圈不可调：iPhone 4 f/2.8 · iPhone 4S / 5 / 5c f/2.4 · iPhone 5s / 6 / 6 Plus f/2.2
 - iPhone 4（iOS 6.1）手动曝光切换需 ~2 秒（会话重启）；iOS 8+ 立即生效
 - 成片处理：iPhone 4 约 3.5 秒/张（5MP），iPhone 6 约 1.2 秒/张（8MP）
 - 单镜头设备（单摄），无变焦/多摄切换
