@@ -129,7 +129,7 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 - 单镜头设备（单摄），无变焦/多摄切换
 
 ## 版本
-- **v1.2**（2026-12-16）：通用胖包（armv7 iOS 6.1 + arm64 iOS 12.5）；支持 iPhone 5s / 6 / 6+（iOS 12.5+，全屏、4 列选项）；iOS 8+ 公开 API 手动曝光立即生效；ISO/快门候选按设备自动探测；Settings 新增 Device & Lens；保存 toast（Saving… / Saved）；快门声开关；15 款胶片（新增 Gold 200 / Kodachrome64 / FP4+ 125 / Acros 100 / Cyanotype / Platinum / VanDyke）；iOS 10 相册/相机权限文案；状态栏与 4 吋启动图适配
+- **v1.2**（2026-12-16）：通用胖包（armv7 iOS 6.1 + arm64 iOS 12.5）；支持 iPhone 5s / 6 / 6+（iOS 12.5+，全屏、4 列选项）；iOS 8+ 公开 API 手动曝光立即生效；ISO/快门候选按设备自动探测；Settings 新增 Device & Lens；保存 toast（Saving… / Saved）；快门声开关；15 款胶片（新增 Gold 200 / Kodachrome64 / FP4+ 125 / Acros 100 / Cyanotype / Platinum / VanDyke）；iOS 10 相册/相机权限文案；状态栏与 4 吋启动图适配；iOS 12 取景窗圆角修复
 - **v1.1**（2026-12-15）：取景窗（旁轴）模式；直方图（黑白单通道 / Film Look / 横屏旋转）；黑白滤镜（Y/O/G/R × L/M/D）；Settings 分区改版；Shot Info 拍摄参数戳；省电优化；锁屏停会话
 - **v1.0**（2026-12-15）：首个发布版本
 
