@@ -1,6 +1,6 @@
-# vFilm 1.2
+# vFilm 1.3
 
-iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（armv7 + arm64 胖二进制）、iOS 6.1–10.3.x / iOS 12.5.x；手动曝光、15 种胶片、旁轴取景模式、直方图、黑白滤镜、胶片日期戳。
+iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（armv7 + arm64 胖二进制）、iOS 6.1–10.3.x / iOS 12.5.x；手动曝光、15 种胶片、旁轴取景模式、启动模式、直方图、黑白滤镜、胶片日期戳。
 
 ![vFilm 界面截图](screenshot.png)
 
@@ -12,9 +12,16 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 
 ## 取景窗（旁轴）模式
 
-底部右侧的镜头按钮改为三态循环：**关闭 → 全屏取景 → 旁轴取景 → 关闭**。
+底部右侧的镜头按钮改为三态循环：**关闭 → 全屏取景 → 旁轴取景 → 关闭**；也可在 Settings · Startup Mode 设为启动模式。
 
-旁轴取景模式把取景画面缩放到右上角，其余区域纯黑，模拟旁轴取景；取景窗内绘制 35mm / 50mm 取景框，进入时默认中心对焦，点窗内可重新选取对焦。
+旁轴界面按**横向双手持机**设计：
+
+- 左侧（横向底部）荔枝纹贴皮背景，贴皮边缘带内阴影与压边暗线；右侧（横向顶部）为纯黑底板
+- 取景窗位于右上（横向左上）：96×128 圆角窗，黑铬斜面金属外框 + 内黑胶圈 + 玻璃反光/暗角，窗内有 Leica 风格 35mm / 50mm 亮框线；进入时默认中心对焦，点窗内可重新选取对焦
+- 中央为 Leica M6 风格 ISO 拨盘：固定数字圈与数字内侧刻度，白色空心三角指针随拖动旋转指出当前 ISO；拨盘中心显示当前胶片的**包装代表区域**（15 款胶片各一张圆形贴图），胶片名沿内圆底部弧线逐字排布；轻点中心打开胶片选项
+- 右下（横向右上）为悬浮快门拨盘：外圈钱币纹随拨动转动，内圈快门刻度以分母简化显示（`60 / 125 / 250 / 500 / 1k / 2k / 4k / 8k`），固定短粗横线指示当前档位；拖动外环调快门，中心白色快门键（带快门线螺口拟真细节）轻点拍摄
+- 右下角保留三态开关；旁轴模式不显示水平仪与焦距图，直方图缩短显示
+- 旁轴模式隐藏底部工具栏与顶部曝光参数行；退出后恢复原布局
 
 ![取景窗模式](finder-mode.png)
 
@@ -33,6 +40,12 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 | 相机 | 后置单摄（不参与多摄/虚拟焦段）；前摄不参与拍摄 |
 
 ## 功能
+
+### 启动模式（Settings · Startup Mode）
+- **Lens Off（默认）**：启动后镜头关闭，取景中心显示深灰机械光圈图标，点击底部镜头按钮开启
+- **Rangefinder**：启动后直接进入旁轴取景模式
+- **Full Screen**：启动后直接进入全屏取景
+- 冷启动与从后台返回均直接进入所选模式（无闪屏）；设置保存于 `vf.launchmode`
 
 ### 手动曝光
 - **armv7 片（iPhone 4 / 4S / 5 / 5c，iOS 6.1–10.3.x）**：固定档位 —— **ISO**：80 / 125 / 250 / 500 / 1000；**快门**：1/1000 / 1/500 / 1/250 / 1/125 / 1/60 / 1/30 / 1/15 / 1/8（8 档）
@@ -62,8 +75,11 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 | Platinum | 工艺 | 铂金暖灰调 |
 | VanDyke | 工艺 | 范戴克棕调 |
 
+每款胶片在旁轴 ISO 拨盘中心都有对应的圆形包装/色卡代表图，胶片名沿内弧底部单独排版。
+
 ### 直方图
-- 左上角直方图图标开关（默认关闭），显示在顶部参数行下方居中；镜头关闭时隐藏
+- 左上角直方图图标开关（默认关闭）；镜头关闭时隐藏
+- 全屏取景时显示在顶部参数行下方居中；旁轴模式下缩短显示在贴皮顶部；横持时随方向旋转 90°
 - 彩色胶片为 RGB 三通道；黑白胶片为单通道亮度
 - **Film Look**（Settings，默认开启）：直方图按胶片曲线 + 黑白滤镜计算（反映成片观感）；关闭则为原始取景画面
 
@@ -75,33 +91,33 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 
 ### 其他
 - **Film Preview**：取景实时胶片预览（Settings 里开关，默认关闭；开启后取景才显示胶片效果与黑白滤镜效果；更耗电）
-- **Date Stamp**：右下角胶片机风格日期时间戳 `2026.12.15 09:54`（Settings · Decoration，默认开启）
-- **Shot Info**：日期戳上方打印拍摄参数 `f/2.8  1/60  ISO125 / Tri-X 400`（Settings · Decoration，默认关闭）
+- **Date Stamp**：右下角胶片机风格日期时间戳 `2026.12.15 09:54`（Settings · Decoration，默认开启；旁轴取景时隐藏）
+- **Shot Info**：日期戳上方打印拍摄参数 `f/2.8  1/60  ISO125 / Portra 400`（Settings · Decoration，默认关闭）
 - **保存提示**：按快门后中央显示 `Saving…` → `Saved` / 失败提示
 - **快门声**：Settings · Shutter → Shutter Sound 开关（默认开启）
 - **Device & Lens**：Settings 顶部显示探测结果（机型/系统、镜头与等效焦距及来源、照片尺寸、ISO / 快门范围与档数、RAW 支持）
-- **选项网格**：4.7 吋及以上（宽度 ≥375pt）一行 4 个，小屏（iPhone 4/4s/5）保持 3 个
+- **选项网格**：4.7 吋及以上（宽度 ≥375pt）一行 4 个，小屏（iPhone 4/4s/5）保持 3 个；旁轴模式胶片选项限制在贴皮区域（横持时随方向旋转）
 - **点按取景对焦**（顶部参数/按钮区域不触发对焦）
-- **镜头开关**：底部右侧光圈按钮三态循环，启动默认关闭；启动中显示 `Starting…`
+- **镜头开关**：底部右侧光圈按钮三态循环；启动中显示 `Starting…`
 - **固定竖屏界面**：顶部参数 `f/2.2  1/60  ISO100`，底部 ISO / 快门 / 快门键 / 胶片 / 镜头
-- **Settings**：Device & Lens / Capture Format / Shutter / Viewfinder / Histogram / B&W Filter / Decoration
-- 锁屏 / 来电 / 切出时立即停止相机会话，回到前台自动恢复
+- **Settings**：Device & Lens / Startup Mode / Shutter / Viewfinder / Histogram / B&W Filter / Decoration（支持 RAW 的机型另有 Capture Format；本包 iPhone 4~6 Plus 均不支持 RAW，不显示该分区）
+- **后台省电与稳定**：锁屏 / 来电 / 切出时停止相机会话并释放 GL 预览资源（修复 iOS 6 挂起时 GL shader cache 文件锁导致的后台被杀问题）；返回前台按启动模式恢复
 
 ## 安装
 
 ### 方法一：Cydia / iFile 安装 .deb（越狱设备，iOS 6.1–10.3 / 越狱的 iOS 12.5）
-1. 把 `vFilm-v1.2.deb` 传到手机（iTunes 文件共享 / iFile / scp / Safari 下载）
+1. 把 `vFilm-v1.3.deb` 传到手机（iTunes 文件共享 / iFile / scp / Safari 下载）
 2. 用 **iFile** 点击 deb 选择 Install，或用 Cydia 的 Filza/终端：
    ```
-   dpkg -i vFilm-v1.2.deb
+   dpkg -i vFilm-v1.3.deb
    ```
 3. 安装完成后 respring（重启桌面）
 
 ### 方法二：zip 手动安装（SSH，越狱设备）
 ```bash
-scp vFilm-v1.2.zip root@<手机IP>:/tmp/
+scp vFilm-v1.3.zip root@<手机IP>:/tmp/
 ssh root@<手机IP>
-cd /tmp && unzip vFilm-v1.2.zip -d /Applications/ \
+cd /tmp && unzip vFilm-v1.3.zip -d /Applications/ \
   && chmod -R 755 /Applications/vFilm.app \
   && su mobile -c uicache && killall SpringBoard
 ```
@@ -109,13 +125,13 @@ cd /tmp && unzip vFilm-v1.2.zip -d /Applications/ \
 ### 方法三：Mac 上通过 USB 隧道
 ```bash
 iproxy 2222 22 &
-unzip vFilm-v1.2.zip -d /tmp/
+unzip vFilm-v1.3.zip -d /tmp/
 scp -O -r /tmp/vFilm.app root@127.0.0.1:/Applications/
 ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c uicache && killall SpringBoard"
 ```
 
 ### 方法四：iOS 12.5+ 未越狱设备（自签侧载）
-1. 把 `vFilm-v1.2.zip` 改名为 `vFilm-v1.2.ipa`
+1. 把 `vFilm-v1.3.zip` 改名为 `vFilm-v1.3.ipa`
 2. 用 **Sideloadly** / **AltStore** 以你的 Apple ID 自签安装到 iPhone 5s / 6 / 6+ 等设备（iOS 12.5.x）
 
 安装后桌面出现暖棕色相机图标「vFilm」。
@@ -125,10 +141,12 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 - RAW 不支持：本版目标机型 iPhone 4 / 4S / 5 / 5c / 5s / **6 / 6 Plus** 硬件均不支持 RAW（**iPhone 6 Plus 与 iPhone 6 相同，不支持 RAW**；RAW 从 iPhone 6s 起才提供，不在本包目标范围内）
 - 固定光圈不可调：iPhone 4 f/2.8 · iPhone 4S / 5 / 5c f/2.4 · iPhone 5s / 6 / 6 Plus f/2.2
 - iPhone 4（iOS 6.1）手动曝光切换需 ~2 秒（会话重启）；iOS 8+ 立即生效
-- 成片处理：iPhone 4 约 3.5 秒/张（5MP），iPhone 6 约 1.2 秒/张（8MP）
+- 成片处理：iPhone 4 约 3.5–5 秒/张（5MP），iPhone 6 约 1.2 秒/张（8MP）
 - 单镜头设备（单摄），无变焦/多摄切换
+- 旁轴界面以横向持机为最佳视角；竖屏下仍可用但画面为竖屏姿态
 
 ## 版本
+- **v1.3**（2026-12-18）：旁轴取景模式全面升级为 Leica M 风格界面（荔枝纹贴皮、固定刻度 M6 ISO 拨盘 + 15 款胶片包装代表区域 + 弧形片名、钱币纹快门拨盘 + 固定横线指针 + 分母刻度、三态开关；不含水平仪与焦距图）；Settings 新增 **Startup Mode**（Lens Off / Rangefinder / Full Screen，默认 Lens Off；冷启动/后台返回直接进入，无 Lens Off 闪屏）；镜头关闭中心改用新机械光圈图标；旁轴直方图缩短；修复 iOS 6 后台挂起时 GL shader cache 文件锁导致的闪退（dead10cc）；保留 v1.2 全部功能（armv7+arm64 通用包、手动曝光、15 款胶片、黑白滤镜、日期戳/Shot Info、快门声等）
 - **v1.2**（2026-12-16）：通用胖包（armv7 iOS 6.1 + arm64 iOS 12.5）；支持 iPhone 5s / 6 / 6+（iOS 12.5+，全屏、4 列选项）；iOS 8+ 公开 API 手动曝光立即生效；ISO/快门候选按设备自动探测；Settings 新增 Device & Lens；保存 toast（Saving… / Saved）；快门声开关；15 款胶片（新增 Gold 200 / Kodachrome64 / FP4+ 125 / Acros 100 / Cyanotype / Platinum / VanDyke）；iOS 10 相册/相机权限文案；状态栏与 4 吋启动图适配；iOS 12 取景窗圆角修复
 - **v1.1**（2026-12-15）：取景窗（旁轴）模式；直方图（黑白单通道 / Film Look / 横屏旋转）；黑白滤镜（Y/O/G/R × L/M/D）；Settings 分区改版；Shot Info 拍摄参数戳；省电优化；锁屏停会话
 - **v1.0**（2026-12-15）：首个发布版本
