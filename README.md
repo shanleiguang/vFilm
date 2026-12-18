@@ -1,5 +1,7 @@
 # vFilm 1.3
 
+> 安装包统一在 [GitHub Releases](https://github.com/shanleiguang/vFilm/releases) 下载（`vFilm-v1.3.deb` / `vFilm-v1.3.zip`），本仓库只保留说明与截图。
+
 iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（armv7 + arm64 胖二进制）、iOS 6.1–10.3.x / iOS 12.5.x；手动曝光、15 种胶片、旁轴取景模式、启动模式、直方图、黑白滤镜、胶片日期戳。
 
 ![vFilm 界面截图](screenshot.png)
@@ -106,7 +108,7 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 ## 安装
 
 ### 方法一：Cydia / iFile 安装 .deb（越狱设备，iOS 6.1–10.3 / 越狱的 iOS 12.5）
-1. 把 `vFilm-v1.3.deb` 传到手机（iTunes 文件共享 / iFile / scp / Safari 下载）
+1. 从 Releases 页面下载 `vFilm-v1.3.deb` 并传到手机（iTunes 文件共享 / iFile / scp / Safari 下载）
 2. 用 **iFile** 点击 deb 选择 Install，或用 Cydia 的 Filza/终端：
    ```
    dpkg -i vFilm-v1.3.deb
@@ -114,6 +116,7 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 3. 安装完成后 respring（重启桌面）
 
 ### 方法二：zip 手动安装（SSH，越狱设备）
+从 Releases 页面下载 `vFilm-v1.3.zip` 后：
 ```bash
 scp vFilm-v1.3.zip root@<手机IP>:/tmp/
 ssh root@<手机IP>
@@ -153,7 +156,7 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 
 ## 说明
 
-- 本仓库只发布**安装包**与说明，不包含源代码。
+- 本仓库只保留**说明与截图**，不包含源代码；安装包统一发布在 [GitHub Releases](https://github.com/shanleiguang/vFilm/releases)。
 - 问题反馈：请在 GitHub Issues 留言。
 
 ## 赞助支持
