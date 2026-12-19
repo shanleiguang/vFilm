@@ -134,7 +134,7 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 ```
 
 ### 方法四：iOS 12.5+ 未越狱设备（自签侧载）
-1. 把 `vFilm-v1.4.zip` 改名为 `vFilm-v1.3.ipa`
+1. 把 `vFilm-v1.4.zip` 改名为 `vFilm-v1.4.ipa`
 2. 用 **Sideloadly** / **AltStore** 以你的 Apple ID 自签安装到 iPhone 5s / 6 / 6+ 等设备（iOS 12.5.x）
 
 安装后桌面出现暖棕色相机图标「vFilm」。
