@@ -1,6 +1,6 @@
-# vFilm 1.4
+# vFilm 1.5
 
-> 安装包统一在 [GitHub Releases](https://github.com/shanleiguang/vFilm/releases) 下载（`vFilm-v1.4.deb` / `vFilm-v1.4.zip`），本仓库只保留说明与截图。
+> 安装包统一在 [GitHub Releases](https://github.com/shanleiguang/vFilm/releases) 下载（`vFilm-v1.5.deb` / `vFilm-v1.5.zip`），本仓库只保留说明与截图。
 
 iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（armv7 + arm64 胖二进制）、iOS 6.1–10.3.x / iOS 12.5.x；手动曝光、15 种胶片、旁轴取景模式、启动模式、直方图、黑白滤镜、胶片日期戳。
 
@@ -19,6 +19,7 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 旁轴界面按**横向双手持机**设计：
 
 - 左侧（横向底部）荔枝纹贴皮背景，贴皮边缘带内阴影与压边暗线；右侧（横向顶部）为纯黑底板
+- 上盖（金属顶板）可蚀刻填漆标题与小字、带胶片计数器小圆窗；饰皮可烫印自己的照片——见下文「旁轴机身自定义」
 - 取景窗位于右上（横向左上）：96×128 圆角窗，黑铬斜面金属外框 + 内黑胶圈 + 玻璃反光/暗角，窗内有 Leica 风格 35mm / 50mm 亮框线；进入时默认中心对焦，点窗内可重新选取对焦
 - 中央为 Leica M6 风格 ISO 拨盘：固定数字圈与数字内侧刻度，白色空心三角指针随拖动旋转指出当前 ISO；拨盘中心显示当前胶片的**包装代表区域**（15 款胶片各一张圆形贴图），胶片名沿内圆底部弧线逐字排布；轻点中心打开胶片选项
 - 右下（横向右上）为悬浮快门拨盘：外圈钱币纹随拨动转动，内圈快门刻度以分母简化显示（`60 / 125 / 250 / 500 / 1k / 2k / 4k / 8k`），固定短粗横线指示当前档位；拖动外环调快门，中心白色快门键（带快门线螺口拟真细节）轻点拍摄
@@ -102,25 +103,35 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 - **点按取景对焦**（顶部参数/按钮区域不触发对焦）
 - **镜头开关**：底部右侧光圈按钮三态循环；启动中显示 `Starting…`
 - **固定竖屏界面**：顶部参数 `f/2.2  1/60  ISO100`，底部 ISO / 快门 / 快门键 / 胶片 / 镜头
-- **Settings**：Device & Lens / Startup Mode / Shutter / Viewfinder / Histogram / B&W Filter / Decoration（支持 RAW 的机型另有 Capture Format；本包 iPhone 4~6 Plus 均不支持 RAW，不显示该分区）
+- **Settings**：Device & Lens / Startup Mode / Shutter / Viewfinder / Histogram / B&W Filter / Decoration / Rangefinder（支持 RAW 的机型另有 Capture Format；本包 iPhone 4~6 Plus 均不支持 RAW，不显示该分区）
 - **后台省电与稳定**：锁屏 / 来电 / 切出时停止相机会话并释放 GL 预览资源（修复 iOS 6 挂起时 GL shader cache 文件锁导致的后台被杀问题）；返回前台按启动模式恢复
+
+### 旁轴机身自定义（Settings · Rangefinder，仅 Startup Mode = Rangefinder 时显示）
+
+把旁轴界面的金属上盖与饰皮变成你自己的机身：
+
+- **Engraving（蚀刻填漆，默认开）**：上盖标题 + 小字，默认 `Leitz` / `THE DECISIVE MOMENT`。双色偏移阴影模拟蚀刻凹槽的高光与暗边，再填漆；可改文字内容、**4 种字体**（Classic · Didot / Script · Snell / Mono · Courier / Sans · Helvetica）、各自字号、**Stacked / Inline** 排布、**Black / Silver** 填漆色。点字体行循环切换
+- **Frame Counter（胶片计数器，默认开）**：上盖小圆窗显示 1–36，金属斜面外圈 + 内凹玻璃刻度盘 + 居中数字；每拍一张自循环
+- **Leather Stamp（饰皮烫印）**：从相册选一张照片，方形裁切后做成圆形烫印压在荔枝纹饰皮上（圆形裁切 + 灰度 + 对比度 + 4 级灰阶压缩 + 油墨着色，512×512 落盘到 `Documents/leather_stamp.png`）；**S / M / L** 三档尺寸，烫印可直接在饰皮上拖动定位（位置按饰皮比例保存，横竖屏都稳）；`Remove Stamp` 移除
+
+这三项都只作用于旁轴模式，不影响全屏取景与成片。
 
 ## 安装
 
 ### 方法一：Cydia / iFile 安装 .deb（越狱设备，iOS 6.1–10.3 / 越狱的 iOS 12.5）
-1. 从 Releases 页面下载 `vFilm-v1.4.deb` 并传到手机（iTunes 文件共享 / iFile / scp / Safari 下载）
+1. 从 Releases 页面下载 `vFilm-v1.5.deb` 并传到手机（iTunes 文件共享 / iFile / scp / Safari 下载）
 2. 用 **iFile** 点击 deb 选择 Install，或用 Cydia 的 Filza/终端：
    ```
-   dpkg -i vFilm-v1.4.deb
+   dpkg -i vFilm-v1.5.deb
    ```
 3. 安装完成后 respring（重启桌面）
 
 ### 方法二：zip 手动安装（SSH，越狱设备）
-从 Releases 页面下载 `vFilm-v1.4.zip` 后：
+从 Releases 页面下载 `vFilm-v1.5.zip` 后：
 ```bash
-scp vFilm-v1.4.zip root@<手机IP>:/tmp/
+scp vFilm-v1.5.zip root@<手机IP>:/tmp/
 ssh root@<手机IP>
-cd /tmp && unzip vFilm-v1.4.zip -d /Applications/ \
+cd /tmp && unzip vFilm-v1.5.zip -d /Applications/ \
   && chmod -R 755 /Applications/vFilm.app \
   && su mobile -c uicache && killall SpringBoard
 ```
@@ -128,13 +139,13 @@ cd /tmp && unzip vFilm-v1.4.zip -d /Applications/ \
 ### 方法三：Mac 上通过 USB 隧道
 ```bash
 iproxy 2222 22 &
-unzip vFilm-v1.4.zip -d /tmp/
+unzip vFilm-v1.5.zip -d /tmp/
 scp -O -r /tmp/vFilm.app root@127.0.0.1:/Applications/
 ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c uicache && killall SpringBoard"
 ```
 
 ### 方法四：iOS 12.5+ 未越狱设备（自签侧载）
-1. 把 `vFilm-v1.4.zip` 改名为 `vFilm-v1.4.ipa`
+1. 把 `vFilm-v1.5.zip` 改名为 `vFilm-v1.5.ipa`
 2. 用 **Sideloadly** / **AltStore** 以你的 Apple ID 自签安装到 iPhone 5s / 6 / 6+ 等设备（iOS 12.5.x）
 
 安装后桌面出现暖棕色相机图标「vFilm」。
@@ -149,6 +160,7 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 - 旁轴界面以横向持机为最佳视角；竖屏下仍可用但画面为竖屏姿态
 
 ## 版本
+- **v1.5**（2026-12-21）：**旁轴机身自定义**——新增 Settings · Rangefinder 分区（仅旁轴启动模式显示）：① **Engraving** 上盖蚀刻填漆文字（默认 `Leitz` / `THE DECISIVE MOMENT`，4 种字体 Didot/Snell/Courier/Helvetica、独立字号、Stacked/Inline 排布、Black/Silver 填漆，双色偏移阴影模拟蚀刻凹槽）；② **Frame Counter** 上盖胶片计数器小圆窗（1–36 自循环，每拍一张 +1）；③ **Leather Stamp** 饰皮烫印（相册选图 → 方形裁切 → 圆形烫印 + 油墨着色，S/M/L 尺寸，可在饰皮上拖动定位，可移除）；工程侧：版本号收敛到 `packaging/VERSION` 单一来源（`tools/vf-version.sh` 同步三个 Info.plist，构建脚本校验一致），源码入库 git
 - **v1.4**（2026-12-19）：同步 Modern 修复——横拍水印按短边归一化（`MIN(w,h)/72`、`/55`）；直方图 Film Look 补全饱和度/高光降饱和/暗角；B&W 滤镜仅作用于黑白胶片（排除蓝晒/铂金/范戴克）；颗粒随机 seed；显式 sRGB 工作色域（iOS 6 安全回退）；Film Preview 重绘保留上一帧避免闪黑；拍摄前确认手动曝光已生效；**修复 deb 打包（去除 macOS PAX/xattr 扩展头），解决 iPhone 4 / 4S iFile/dpkg 安装报 corrupted filesystem tarfile 的问题**
 - **v1.3**（2026-12-18）：旁轴取景模式全面升级为 Leica M 风格界面（荔枝纹贴皮、固定刻度 M6 ISO 拨盘 + 15 款胶片包装代表区域 + 弧形片名、钱币纹快门拨盘 + 固定横线指针 + 分母刻度、三态开关；不含水平仪与焦距图）；Settings 新增 **Startup Mode**（Lens Off / Rangefinder / Full Screen，默认 Lens Off；冷启动/后台返回直接进入，无 Lens Off 闪屏）；镜头关闭中心改用新机械光圈图标；旁轴直方图缩短；修复 iOS 6 后台挂起时 GL shader cache 文件锁导致的闪退（dead10cc）；保留 v1.2 全部功能（armv7+arm64 通用包、手动曝光、15 款胶片、黑白滤镜、日期戳/Shot Info、快门声等）
 - **v1.2**（2026-12-16）：通用胖包（armv7 iOS 6.1 + arm64 iOS 12.5）；支持 iPhone 5s / 6 / 6+（iOS 12.5+，全屏、4 列选项）；iOS 8+ 公开 API 手动曝光立即生效；ISO/快门候选按设备自动探测；Settings 新增 Device & Lens；保存 toast（Saving… / Saved）；快门声开关；15 款胶片（新增 Gold 200 / Kodachrome64 / FP4+ 125 / Acros 100 / Cyanotype / Platinum / VanDyke）；iOS 10 相册/相机权限文案；状态栏与 4 吋启动图适配；iOS 12 取景窗圆角修复
