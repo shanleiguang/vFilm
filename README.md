@@ -94,7 +94,7 @@ iPhone 上的胶片模拟相机（通用包）：**iPhone 4 ~ iPhone 6 Plus**（
 
 ### 其他
 - **Film Preview**：取景实时胶片预览（Settings 里开关，默认关闭；开启后取景才显示胶片效果与黑白滤镜效果；更耗电）
-- **Date Stamp**：右下角胶片机风格日期时间戳 `2026.12.15 09:54`（Settings · Decoration，默认开启；旁轴取景时隐藏）
+- **Date Stamp**：右下角胶片机风格日期时间戳 `2026.12.15 09:54`（Settings · Decoration，默认开启；旁轴取景时隐藏；横拍成片为横屏，戳同样在横片右下角）
 - **Shot Info**：日期戳上方打印拍摄参数 `f/2.8  1/60  ISO125 / Portra 400`（Settings · Decoration，默认关闭）
 - **保存提示**：按快门后中央显示 `Saving…` → `Saved` / 失败提示
 - **快门声**：Settings · Shutter → Shutter Sound 开关（默认开启）
@@ -160,7 +160,7 @@ ssh -p 2222 root@127.0.0.1 "chmod -R 755 /Applications/vFilm.app && su mobile -c
 - 旁轴界面以横向持机为最佳视角；竖屏下仍可用但画面为竖屏姿态
 
 ## 版本
-- **v1.5**（2026-12-21）：**旁轴机身自定义**——新增 Settings · Rangefinder 分区（仅旁轴启动模式显示）：① **Engraving** 上盖蚀刻填漆文字（默认 `Leitz` / `THE DECISIVE MOMENT`，4 种字体 Didot/Snell/Courier/Helvetica、独立字号、Stacked/Inline 排布、Black/Silver 填漆，双色偏移阴影模拟蚀刻凹槽）；② **Frame Counter** 上盖胶片计数器小圆窗（1–36 自循环，每拍一张 +1）；③ **Leather Stamp** 饰皮烫印（相册选图 → 方形裁切 → 圆形烫印 + 油墨着色，S/M/L 尺寸，可在饰皮上拖动定位，可移除）；工程侧：版本号收敛到 `packaging/VERSION` 单一来源（`tools/vf-version.sh` 同步三个 Info.plist，构建脚本校验一致），源码入库 git
+- **v1.5**（2026-12-21）：**旁轴机身自定义**——新增 Settings · Rangefinder 分区（仅旁轴启动模式显示）：① **Engraving** 上盖蚀刻填漆文字（默认 `Leitz` / `THE DECISIVE MOMENT`，4 种字体 Didot/Snell/Courier/Helvetica、独立字号、Stacked/Inline 排布、Black/Silver 填漆，双色偏移阴影模拟蚀刻凹槽）；② **Frame Counter** 上盖胶片计数器小圆窗（1–36 自循环，每拍一张 +1）；③ **Leather Stamp** 饰皮烫印（相册选图 → 方形裁切 → 圆形烫印 + 油墨着色，S/M/L 尺寸，可在饰皮上拖动定位，可移除）；工程侧：版本号收敛到 `packaging/VERSION` 单一来源（`tools/vf-version.sh` 同步三个 Info.plist，构建脚本校验一致），源码入库 git；**横拍方向修复**——快门瞬间 `captureOrientation` 改取物理设备方向（横持 → Landscape 连接），横屏拍摄保存后即为横屏，日期戳 / Shot Info 随之落在横片右下角（此前连接方向恒为 Portrait，成片被烧成竖的）
 - **v1.4**（2026-12-19）：同步 Modern 修复——横拍水印按短边归一化（`MIN(w,h)/72`、`/55`）；直方图 Film Look 补全饱和度/高光降饱和/暗角；B&W 滤镜仅作用于黑白胶片（排除蓝晒/铂金/范戴克）；颗粒随机 seed；显式 sRGB 工作色域（iOS 6 安全回退）；Film Preview 重绘保留上一帧避免闪黑；拍摄前确认手动曝光已生效；**修复 deb 打包（去除 macOS PAX/xattr 扩展头），解决 iPhone 4 / 4S iFile/dpkg 安装报 corrupted filesystem tarfile 的问题**
 - **v1.3**（2026-12-18）：旁轴取景模式全面升级为 Leica M 风格界面（荔枝纹贴皮、固定刻度 M6 ISO 拨盘 + 15 款胶片包装代表区域 + 弧形片名、钱币纹快门拨盘 + 固定横线指针 + 分母刻度、三态开关；不含水平仪与焦距图）；Settings 新增 **Startup Mode**（Lens Off / Rangefinder / Full Screen，默认 Lens Off；冷启动/后台返回直接进入，无 Lens Off 闪屏）；镜头关闭中心改用新机械光圈图标；旁轴直方图缩短；修复 iOS 6 后台挂起时 GL shader cache 文件锁导致的闪退（dead10cc）；保留 v1.2 全部功能（armv7+arm64 通用包、手动曝光、15 款胶片、黑白滤镜、日期戳/Shot Info、快门声等）
 - **v1.2**（2026-12-16）：通用胖包（armv7 iOS 6.1 + arm64 iOS 12.5）；支持 iPhone 5s / 6 / 6+（iOS 12.5+，全屏、4 列选项）；iOS 8+ 公开 API 手动曝光立即生效；ISO/快门候选按设备自动探测；Settings 新增 Device & Lens；保存 toast（Saving… / Saved）；快门声开关；15 款胶片（新增 Gold 200 / Kodachrome64 / FP4+ 125 / Acros 100 / Cyanotype / Platinum / VanDyke）；iOS 10 相册/相机权限文案；状态栏与 4 吋启动图适配；iOS 12 取景窗圆角修复
